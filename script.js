@@ -124,11 +124,10 @@ const TG_LINK = 'https://t.me/Psychologof_love';
     };
     const tick = () => {
       let far = 0;
-      for (const k in cur) cur[k] = cur[k].map((v, i) => { const d = S[idx][k][i] - v; far = Math.max(far, Math.abs(d)); return v + d * .13; });
+      for (const k in cur) cur[k] = cur[k].map((v, i) => { const d = S[idx][k][i] - v; far = Math.max(far, Math.abs(d)); return v + d * (reduce ? 1 : .13); });
       paint(); raf = far > .05 ? requestAnimationFrame(tick) : 0;
     };
     paint();
-    if (reduce) return; // без закрепления: все тексты видны подряд
     document.documentElement.classList.add('pinned'); items[0].classList.add('on');
     const onScroll = () => {
       const r = sec.getBoundingClientRect(), i = clamp(Math.floor((64 - r.top) / (r.height - innerHeight) * 5), 0, 4);
