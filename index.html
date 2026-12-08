@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Антон Лав, психолог по отношениям, онлайн</title>
+<meta name="description" content="Психолог по отношениям для женщин от 25 лет. Онлайн из любого города: диагностическая консультация 3 500 ₽, расстановочная сессия 4 500 ₽. Запись в Telegram или через сайт.">
+<link rel="canonical" href="https://murzzsite.github.io/anton-lav-psy/">
+<meta name="robots" content="index, follow">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Антон Лав, психолог">
+<meta property="og:url" content="https://murzzsite.github.io/anton-lav-psy/">
+<meta property="og:title" content="Разные люди, а конец истории похожий?">
+<meta property="og:description" content="Антон Лав, психолог по отношениям. Онлайн из любого города.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Антон Лав","jobTitle":"Психолог по отношениям","url":"https://murzzsite.github.io/anton-lav-psy/","sameAs":["https://t.me/Psychologof_love"]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='16' r='8' fill='%23B8325A'/%3E%3Ccircle cx='23' cy='16' r='6' fill='%23C99A62'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:wght@300..700&family=Onest:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="styles.css">
+<script src="motion.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#start">Антон Лав<span>психолог по отношениям</span></a>
+  <nav aria-label="Разделы"><a href="#habits" data-roll>Привычки</a><a href="#stages" data-roll>Этапы и цены</a><a href="#faq" data-roll>Вопросы</a></nav>
+  <a class="btn btn--s" href="#form">Записаться</a>
+</header>
+<main id="start">
+<section class="hero">
+  <div class="hero__text">
+    <h1>Разные люди, а конец истории похожий?</h1>
+    <p>Я Антон Лав, психолог. Помогаю женщинам от 25 лет разобраться в отношениях: с партнёром, с бывшим партнёром или с самой идеей близости. Онлайн, из любого города.</p>
+    <div class="acts">
+      <a class="btn" href="#form" data-magnetic>Записаться на консультацию</a>
+      <a class="lnk" href="https://t.me/Psychologof_love" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+  </div>
+  <div class="mat">
+    <p class="mat__how">Подвиньте фигуры так, как это ощущается сейчас.</p>
+    <div class="mat__field" id="field">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <button type="button" class="tag tag--me">вы</button>
+      <button type="button" class="tag tag--he">партнёр</button>
+      <button type="button" class="tag tag--past">прошлое</button>
+    </div>
+    <p class="mat__q" id="ask" aria-live="polite">Кто стоит к вам ближе всего?</p>
+    <p class="mat__note">Это не расстановка и не диагностика, а повод присмотреться. С клавиатуры фигуры двигаются стрелками.</p>
+  </div>
+</section>
+
+<section class="habits" id="habits">
+  <div class="habits__pin">
+    <div class="habits__head"><h2>Пять привычек, из-за которых сценарий повторяется</h2></div>
+    <svg class="board" viewBox="0 0 400 400" aria-hidden="true">
+      <circle class="board__mat" cx="200" cy="200" r="188"/>
+      <path class="board__link" id="bLink" d=""/>
+      <g class="pc pc--ghost" id="bG1"><circle r="17"/></g>
+      <g class="pc pc--ghost" id="bG2"><circle r="17"/></g>
+      <g class="pc pc--past" id="bPast"><path d="M0-34 9-18H-9Z"/><circle r="22"/><text y="42">прошлое</text></g>
+      <g class="pc pc--he" id="bHe"><path d="M0-40 10-23H-10Z"/><circle r="28"/><text y="48">партнёр</text></g>
+      <g class="pc pc--me" id="bMe"><path d="M0-40 10-23H-10Z"/><circle r="28"/><text y="48">вы</text></g>
+      <g class="pc pc--head" id="bHead"><circle r="13"/><text y="-20">мысли</text></g>
+    </svg>
+    <ol class="habits__list" id="list">
+      <li><h3>Ждать, что вас поймут без слов</h3><p>Надеетесь, что близкий сам догадается, а потом копятся обида и холод. Невысказанная просьба для другого человека просто не существует.</p><p class="do">Что попробовать: одну фразу о себе, «Мне нужно…», в спокойный момент.</p></li>
+      <li><h3>Подстраиваться, чтобы не потерять</h3><p>Соглашаетесь, хотя внутри «нет». Становится спокойнее на время, а вас в отношениях всё меньше.</p><p class="do">Что попробовать: сказать «подумаю» вместо мгновенного «да».</p></li>
+      <li><h3>Попадать в один и тот же сюжет</h3><p>Люди и периоды разные, а болит на одном и том же месте. Это не значит, что с вами что-то не так: есть привычный способ выбирать и вести себя.</p><p class="do">Что попробовать: выписать три истории и подчеркнуть общее.</p></li>
+      <li><h3>Возвращаться к тому, что давно прошло</h3><p>Переписки, разговоры по кругу, оглядка назад в новой истории. Незавершённое держит внимание.</p><p class="do">Что попробовать: письмо, которое вы не отправите.</p></li>
+      <li><h3>Разбирать отношения только головой</h3><p>Анализ, списки плюсов и минусов, а спокойнее не становится. Логика помогает увидеть картину, но не заменяет чувства.</p><p class="do">Что попробовать: сначала назвать одним словом, что вы чувствуете.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="say">
+  <blockquote data-reveal>Не обещаю чудес, но первые результаты можно получить уже после пары сессий.</blockquote>
+  <p data-reveal>Всегда смотрите на то, что повторяется в вашей жизни: это тот самый замок на двери к вашей гармонии. Отпускайте прошлое, чтобы жить настоящим. Прислушайтесь к своим чувствам, это поможет принимать решения, нужные именно вам.</p>
+</section>
+
+<section class="sec" id="stages">
+  <h2 data-reveal>Консультации идут, как правило, в два этапа</h2>
+  <div class="stage" data-reveal>
+    <span class="stage__n">Этап 1</span>
+    <div><h3>Диагностическая консультация</h3><p>Разбираемся, что происходит в отношениях и что в них повторяется.</p></div>
+    <b>3 500 ₽</b>
+    <button type="button" class="btn btn--line" data-svc="Диагностическая консультация, 3 500 ₽">Выбрать</button>
+  </div>
+  <div class="stage" data-reveal>
+    <span class="stage__n">Этап 2</span>
+    <div><h3>Расстановочная сессия</h3><p>Следующий шаг после диагностики: работаем с тем, что на ней увидели.</p></div>
+    <b>4 500 ₽</b>
+    <button type="button" class="btn btn--line" data-svc="Расстановочная сессия, 4 500 ₽">Выбрать</button>
+  </div>
+  <p class="seats" data-reveal><span aria-hidden="true"><i></i><i></i><i></i></span>Могу взять трёх клиентов в неделю. Время согласуем в переписке.</p>
+</section>
+
+<section class="sec week" id="week">
+  <div data-reveal><h2>Неделя наблюдений за собой</h2><p>По одному короткому шагу в день. Отмечайте сделанное, чтобы увидеть, что уже меняется.</p><p class="week__count" id="count" aria-live="polite">Пока 0 из 7</p></div>
+  <ul data-reveal>
+    <li><label><input type="checkbox"><b>Понедельник</b><span>Отметить момент, где вы ждали, что вас поймут без слов.</span></label></li>
+    <li><label><input type="checkbox"><b>Вторник</b><span>Сказать вслух одну маленькую просьбу о себе.</span></label></li>
+    <li><label><input type="checkbox"><b>Среда</b><span>Один раз ответить «подумаю» вместо автоматического «да».</span></label></li>
+    <li><label><input type="checkbox"><b>Четверг</b><span>Записать, что повторяется в ваших последних отношениях.</span></label></li>
+    <li><label><input type="checkbox"><b>Пятница</b><span>Написать письмо о незавершённом и не отправлять его.</span></label></li>
+    <li><label><input type="checkbox"><b>Суббота</b><span>Перед анализом назвать чувство одним словом.</span></label></li>
+    <li><label><input type="checkbox"><b>Воскресенье</b><span>Записать, что удалось заметить за неделю.</span></label></li>
+  </ul>
+</section>
+
+<section class="sec bot">
+  <div data-reveal><h2>Пока не хочется писать лично</h2><p>Можно начать с бота в Telegram.</p></div>
+  <a class="btn" href="https://t.me/trip_wire_super_bot?start=be775fc7b7a2" target="_blank" rel="noopener" data-magnetic>Открыть бота</a>
+</section>
+
+<section class="sec faq" id="faq">
+  <h2 data-reveal>Вопросы</h2>
+  <div data-reveal>
+    <details><summary>Я из другого города. Это подойдёт?</summary><p>Да, консультации проходят онлайн, город не важен.</p></details>
+    <details><summary>С чего начинается работа?</summary><p>С диагностической консультации за 3 500 ₽. Расстановочная сессия, 4 500 ₽, это второй этап.</p></details>
+    <details><summary>Когда ждать результат?</summary><p>Чудес не обещаю, но первые результаты можно получить уже после пары сессий. Многое зависит от ситуации, поэтому гарантировать результат нельзя.</p></details>
+    <details><summary>У меня нет партнёра. Есть смысл приходить?</summary><p>Да, если хочется разобраться с прошлыми отношениями или с тем, что мешает близости.</p></details>
+    <details><summary>Мне сейчас очень тяжело. Что делать?</summary><p>Консультации психолога не заменяют медицинскую и психиатрическую помощь. Если есть мысли навредить себе, звоните 112 и обратитесь за очной помощью.</p></details>
+  </div>
+</section>
+
+<section class="sec form" id="form">
+  <div data-reveal>
+    <h2>Напишите, что повторяется</h2>
+    <p>Достаточно пары слов. Отвечу и предложу время.</p>
+    <p><a class="lnk" href="https://t.me/Psychologof_love" target="_blank" rel="noopener">Telegram @Psychologof_love</a></p>
+  </div>
+  <form id="leadForm" novalidate>
+    <label>Как к вам обращаться<input type="text" name="name" autocomplete="name" required></label>
+    <label>Ник в Telegram или телефон<input type="text" name="contact" required placeholder="@ник или +7…"></label>
+    <label>Этап<select name="service" id="svc"><option>Диагностическая консультация, 3 500 ₽</option><option>Расстановочная сессия, 4 500 ₽</option><option>Пока не знаю</option></select></label>
+    <label>Коротко о ситуации, по желанию<textarea name="comment" rows="4"></textarea></label>
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="agree"><input type="checkbox" name="consent" id="consent"><span>Даю согласие на обработку персональных данных по <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
+    <button class="btn" type="submit">Отправить заявку</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+<footer><span>Антон Лав, психолог по отношениям, онлайн</span><span>Не является медицинской услугой.</span><a href="privacy.html">Политика конфиденциальности</a></footer>
+<script src="cookie.js" defer data-ink="#182A3A" data-accent="#B8325A" data-on-accent="#ffffff"></script>
+<script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"anton-lav-psy",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
+</body>
+</html>
