@@ -60,16 +60,15 @@ const TG_LINK = 'https://t.me/Psychologof_love';
       scene.add(new T.HemisphereLight(0xffffff, 0x8fa39d, 2.1));
       const sun = new T.DirectionalLight(0xfff2e0, 1.7); sun.position.set(-3, 7, 3); scene.add(sun);
       const mat = (c, r) => new T.MeshStandardMaterial({ color: c, roughness: r });
-      const disc = new T.Mesh(new T.CylinderGeometry(3.15, 3.2, .18, 72), mat(0xC9DAD4, 1));
-      disc.position.y = -.09; scene.add(disc);
-      // мягкое пятно под фишкой вместо расчётных теней: на части видеокарт они давали помехи на круге
-      const spot = () => { const m = new T.Mesh(new T.CircleGeometry(.52, 40), new T.MeshBasicMaterial({ color: 0x182A3A, transparent: true, opacity: .14, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = .02; return m; };
+      // плоский круг без боковой грани и пятен под фишками: на экране они читались как лишние дуги
+      const disc = new T.Mesh(new T.CircleGeometry(3.15, 128), new T.MeshBasicMaterial({ color: 0xD3E0DB }));
+      disc.rotation.x = -Math.PI / 2; scene.add(disc);
       const profile = [[0, 0], [.4, 0], [.42, .08], [.3, .2], [.18, .75], [.24, .86], [0, .9]].map(p => new T.Vector2(p[0], p[1]));
       const figs = [[0xB8325A, 1.08], [0xC99A62, 1.15], [0x6F8597, .88]].map(([color, s]) => {
         const g = new T.Group(), m = mat(color, .45);
         const body = new T.Mesh(new T.LatheGeometry(profile, 40), m), head = new T.Mesh(new T.SphereGeometry(.27, 32, 24), m), nose = new T.Mesh(new T.ConeGeometry(.09, .22, 16), m);
         head.position.y = 1.08; nose.position.set(0, 1.08, .31); nose.rotation.x = Math.PI / 2;
-        [spot(), body, head, nose].forEach(o => g.add(o)); g.scale.setScalar(s); scene.add(g); return g;
+        [body, head, nose].forEach(o => g.add(o)); g.scale.setScalar(s); scene.add(g); return g;
       });
       const thread = new T.Line(new T.BufferGeometry(), new T.LineDashedMaterial({ color: 0x182A3A, dashSize: .12, gapSize: .12 }));
       thread.frustumCulled = false; scene.add(thread);
@@ -128,14 +127,25 @@ const TG_LINK = 'https://t.me/Psychologof_love';
       paint(); raf = far > .05 ? requestAnimationFrame(tick) : 0;
     };
     paint();
-    document.documentElement.classList.add('pinned'); items[0].classList.add('on');
+    const root = document.documentElement, pin = $('.habits__pin'), head = $('.habits__head'), board = $('.board'), list = $('#list');
+    items[0].classList.add('on');
+    // липкий режим только там, где заголовок, круг и текст помещаются целиком, иначе обычный список
+    const fit = () => {
+      root.classList.add('pinned');
+      const p = pin.getBoundingClientRect();
+      if (head.getBoundingClientRect().top < p.top - 1 || list.getBoundingClientRect().bottom > p.bottom + 1 || board.getBoundingClientRect().height < 90) root.classList.remove('pinned');
+    };
     const onScroll = () => {
+      if (!root.classList.contains('pinned')) return;
       const r = sec.getBoundingClientRect(), i = clamp(Math.floor((64 - r.top) / (r.height - innerHeight) * 5), 0, 4);
       if (i === idx) return;
       idx = i; items.forEach((li, n) => li.classList.toggle('on', n === i));
       if (!raf) raf = requestAnimationFrame(tick);
     };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', () => { fit(); onScroll(); });
+    fit(); onScroll();
+    document.fonts && document.fonts.ready.then(() => { fit(); onScroll(); });
   });
 
   safe(() => {
