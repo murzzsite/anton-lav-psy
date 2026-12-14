@@ -17,7 +17,7 @@ const TG_LINK = 'https://t.me/Psychologof_love';
       const he = dist(0, 1), past = dist(0, 2);
       if (past < 1.4 && past < he) return 'Прошлое стоит совсем рядом. Что в нём пока не завершено?';
       if (he < 1.1) return 'Вы вплотную. Остаётся ли место для ваших желаний?';
-      if (he > 3.2) return 'Между вами далеко. Какая просьба осталась невысказанной?';
+      if (he > 3.2) return 'Вы с партнёром отдалились друг от друга. Какая просьба осталась невысказанной?';
       if (dist(1, 2) < he && dist(1, 2) < past) return 'Прошлое ближе к партнёру, чем к вам. Знакомый сюжет?';
       if (past < he) return 'Прошлое ближе, чем партнёр. Куда уходит ваше внимание?';
       return 'Партнёр ближе прошлого. Что вы чувствуете на таком расстоянии?';
@@ -56,31 +56,31 @@ const TG_LINK = 'https://t.me/Psychologof_love';
     import('https://unpkg.com/three@0.160.0/build/three.module.js').then(T => {
       const renderer = new T.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-      renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
       const scene = new T.Scene(), cam = new T.PerspectiveCamera(34, 1.28, .1, 60);
       scene.add(new T.HemisphereLight(0xffffff, 0x8fa39d, 2.1));
-      const sun = new T.DirectionalLight(0xfff2e0, 1.7); sun.position.set(-3, 7, 3); sun.castShadow = true;
-      sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); scene.add(sun);
+      const sun = new T.DirectionalLight(0xfff2e0, 1.7); sun.position.set(-3, 7, 3); scene.add(sun);
       const mat = (c, r) => new T.MeshStandardMaterial({ color: c, roughness: r });
       const disc = new T.Mesh(new T.CylinderGeometry(3.15, 3.2, .18, 72), mat(0xC9DAD4, 1));
-      disc.position.y = -.09; disc.receiveShadow = true; scene.add(disc);
+      disc.position.y = -.09; scene.add(disc);
+      // мягкое пятно под фишкой вместо расчётных теней: на части видеокарт они давали помехи на круге
+      const spot = () => { const m = new T.Mesh(new T.CircleGeometry(.52, 40), new T.MeshBasicMaterial({ color: 0x182A3A, transparent: true, opacity: .14, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = .02; return m; };
       const profile = [[0, 0], [.4, 0], [.42, .08], [.3, .2], [.18, .75], [.24, .86], [0, .9]].map(p => new T.Vector2(p[0], p[1]));
       const figs = [[0xB8325A, 1.08], [0xC99A62, 1.15], [0x6F8597, .88]].map(([color, s]) => {
         const g = new T.Group(), m = mat(color, .45);
         const body = new T.Mesh(new T.LatheGeometry(profile, 40), m), head = new T.Mesh(new T.SphereGeometry(.27, 32, 24), m), nose = new T.Mesh(new T.ConeGeometry(.09, .22, 16), m);
         head.position.y = 1.08; nose.position.set(0, 1.08, .31); nose.rotation.x = Math.PI / 2;
-        [body, head, nose].forEach(o => { o.castShadow = true; g.add(o); }); g.scale.setScalar(s); scene.add(g); return g;
+        [spot(), body, head, nose].forEach(o => g.add(o)); g.scale.setScalar(s); scene.add(g); return g;
       });
       const thread = new T.Line(new T.BufferGeometry(), new T.LineDashedMaterial({ color: 0x182A3A, dashSize: .12, gapSize: .12 }));
       thread.frustumCulled = false; scene.add(thread);
-      const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 1, 0), -1.75);
+      const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 1, 0), -1.95);
       view = {
         size() {
           const w = field.clientWidth, h = field.clientHeight;
           renderer.setSize(w, h, false); cam.aspect = w / h;
           cam.position.set(0, 7.6, 8.4); cam.lookAt(0, .25, .15); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
         },
-        screen(p) { const v = new T.Vector3(p.x, 1.75, p.z).project(cam); return { x: (v.x + 1) * 50, y: (1 - v.y) * 50 }; },
+        screen(p) { const v = new T.Vector3(p.x, 1.95, p.z).project(cam); return { x: (v.x + 1) * 50, y: (1 - v.y) * 50 }; },
         ground(nx, ny) {
           ray.setFromCamera(new T.Vector2(nx * 2 - 1, 1 - ny * 2), cam);
           const v = new T.Vector3(); return ray.ray.intersectPlane(plane, v) ? { x: v.x, z: v.z } : null;
