@@ -148,14 +148,6 @@ const TG_LINK = 'https://t.me/Psychologof_love';
     document.fonts && document.fonts.ready.then(() => { fit(); onScroll(); });
   });
 
-  safe(() => {
-    const boxes = $$('#week input'), out = $('#count');
-    boxes.forEach(b => b.addEventListener('change', () => {
-      const n = boxes.filter(x => x.checked).length;
-      out.textContent = n === 7 ? 'Неделя пройдена' : `Пока ${n} из 7`;
-    }));
-  });
-
   $$('[data-svc]').forEach(b => b.addEventListener('click', () => {
     $('#svc').value = b.dataset.svc;
     $('#form').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
