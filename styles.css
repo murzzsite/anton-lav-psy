@@ -67,6 +67,7 @@ a{color:inherit}
 .agree input{width:22px;height:22px;accent-color:var(--rose);flex:none}
 .seats{border-top:1px solid var(--line);padding-top:28px;font-size:clamp(1.2rem,2vw,1.5rem)}
 .bot{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:var(--felt)}
+.beck-link{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:var(--white)}.beck-link p{max-width:62ch;color:var(--mute);margin-top:14px}.beck-link .btn{flex-shrink:0;text-align:center;white-space:normal}
 .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{cursor:pointer;font-weight:600;padding:20px 0}
